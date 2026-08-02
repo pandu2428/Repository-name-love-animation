@@ -1,0 +1,114 @@
+html code 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blooming Heart</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="heart"></div>
+
+<h1>👑 Madam 👑</h1>
+
+<script src="script.js"></script>
+
+</body>
+</html>
+
+style.css
+body{
+    margin:0;
+    overflow:hidden;
+    background:#000;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    font-family:Arial, sans-serif;
+}
+
+#heart{
+    position:absolute;
+    width:600px;
+    height:600px;
+}
+
+.dot{
+    position:absolute;
+    width:10px;
+    height:10px;
+    border-radius:50%;
+    background:#ff2d75;
+    box-shadow:
+        0 0 5px #fff,
+        0 0 15px #ff2d75,
+        0 0 30px #ff2d75;
+    transform:scale(0);
+    animation:bloom .8s forwards;
+}
+
+@keyframes bloom{
+    0%{
+        transform:scale(0);
+        opacity:0;
+    }
+
+    70%{
+        transform:scale(1.6);
+        opacity:1;
+    }
+
+    100%{
+        transform:scale(1);
+        opacity:1;
+    }
+}
+
+h1{
+    position:absolute;
+    color:white;
+    font-size:55px;
+    text-shadow:0 0 20px hotpink;
+    opacity:0;
+    animation:showText 2s forwards;
+    animation-delay:5s;
+}
+
+@keyframes showText{
+    to{
+        opacity:1;
+    }
+}
+
+script.js
+const heart = document.getElementById("heart");
+
+let delay = 0;
+
+// Heart equation
+for(let t = 0; t < Math.PI * 2; t += 0.05){
+
+    const x = 16 * Math.pow(Math.sin(t),3);
+
+    const y =
+        13*Math.cos(t)
+        -5*Math.cos(2*t)
+        -2*Math.cos(3*t)
+        -Math.cos(4*t);
+
+    const dot = document.createElement("div");
+
+    dot.className = "dot";
+
+    dot.style.left = (300 + x*16) + "px";
+    dot.style.top  = (300 - y*16) + "px";
+
+    dot.style.animationDelay = delay + "ms";
+
+    heart.appendChild(dot);
+
+    delay += 35;
+}
